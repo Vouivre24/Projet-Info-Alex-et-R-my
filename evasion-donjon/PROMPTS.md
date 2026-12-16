@@ -1,6 +1,6 @@
 # Journal d'utilisation de l'IA (prompt log) - L'Évasion du Donjon
 
-Binôme : Prénom NOM (A) - Prénom NOM (B)
+Binôme : Rémy LEBOURG (A) - Alexandra SCHULZ (B)
 Outil(s) d'IA utilisé(s) : (ex. Copilot, Claude, ChatGPT... dans VS Code ou dans le navigateur)
 **AGENTS.md donné à l'IA (OBLIGATOIRE)** : comment ? (ex. lu automatiquement par Copilot / copié en CLAUDE.md /
 collé au début de chaque conversation ChatGPT)
@@ -11,17 +11,17 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 1 - AAAA-MM-JJ - Titre court (auteur : A ou B)
+## Entrée 1 - 2026-12-11 - Aide pour définir Archer (auteur : B)
 
-- **Objectif** : ce que je voulais obtenir
+- **Objectif** : Je voulais obtenir des explications sur les attendus et une structure générale de la classe, ainsi que des indications sur certaines lignes de code que je pourrais implémenter.
 - **Prompt** (copier le prompt exact) :
   ```
-  ...
+  À partir du fichier archer.py, donne-moi une explication sur le fonctionnement du personnage, une structure générale du code (lignes et titres détaillés), ainsi que des lignes de code indispensables à la réussite du code et des tests. 
   ```
-- **Résultat** : ce que l'IA a produit (résumé, fichiers modifiés)
-- **Gardé / rejeté** : ce que j'ai accepté, ce que j'ai refusé, et pourquoi
-- **Vérifié** : comment j'ai vérifié (assert, partie jouée, débogueur...)
-- **Appris** : ce que j'ai compris grâce à cet échange
+- **Résultat** : un contour général pour code archer.py, et des références de cours (notamment sur l'encapsulation), mais aussi une clarification sur quelles fonctions il fallait éviter de mettre 2 fois (e.g. boire_potion car déjà inclus dans personnage.py), et un code complet pour les tests.
+- **Gardé / rejeté** : Ce que j'ai accepté : ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, pour j'ai refusé le code test proposé automatiquement par Claude, car (1) il n'était pas homogène avec ce qu'avait fait Rémy, et (2) il ne correspondait pas aux tests évoqué dans la fiche séance. 
+- **Vérifié** : J'ai vérifié le code général avec la structure de Claude via le code test que j'ai écrit, et le code que j'ai écrit selon les grandes lignes de Claude fonctionne
+- **Appris** : J'ai approfondi ma compréhension des encapsulations, et des super.__init, ainsi que la structure générale d'un personnage avec les différentes fonctions, que j'ai pu appliquer dans la classe magicien. 
 
 ---
 
