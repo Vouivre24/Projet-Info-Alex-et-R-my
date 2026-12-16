@@ -25,10 +25,17 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 2 - AAAA-MM-JJ - Codé sans IA : ...
+## Entrée 2 - 2026-12-16 - Aide pour définir les monstres (auteur B)
 
-- **Ce que j'ai codé moi-même** :
-- **Difficulté rencontrée et comment je l'ai résolue** :
+- **Objectif** : Je souhaitais clarifier les objectifs et obtenir une architecture générale de à quoi doit ressembler la classe Monstres.
+- **Prompt** (copier le prompt exact) :
+  ```
+  À partir du fichier monstre.py, donne-moi une explication sur le fonctionnement général des monstres à partir de la fiche séance, une structure générale du code (lignes et titres détaillés), ainsi que des lignes de code indispensables à la réussite du code et des tests, sans écrire le code test cette fois-ci. 
+  ```
+- **Résultat** : un contour général pour code archer.py, et des références de cours (notamment sur l'encapsulation), mais aussi une clarification sur quelles fonctions il fallait éviter de mettre 2 fois (e.g. boire_potion car déjà inclus dans personnage.py), et un code complet pour les tests.
+- **Gardé / rejeté** : Ce que j'ai accepté : ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, pour j'ai refusé le code test proposé automatiquement par Claude, car (1) il n'était pas homogène avec ce qu'avait fait Rémy, et (2) il ne correspondait pas aux tests évoqué dans la fiche séance. 
+- **Vérifié** : J'ai vérifié le code général avec la structure de Claude via le code test que j'ai écrit, et le code que j'ai écrit selon les grandes lignes de Claude fonctionne
+- **Appris** : J'ai approfondi ma compréhension des encapsulations, et des super.__init, ainsi que la structure générale d'un personnage avec les différentes fonctions, que j'ai pu appliquer dans la classe magicien. 
 
 ---
 
