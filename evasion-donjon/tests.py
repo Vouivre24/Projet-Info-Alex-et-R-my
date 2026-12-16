@@ -19,12 +19,12 @@ if conan.attaquer() != 6 :
 print("avec Merlin")
 merlin = Magicien("Merlin", 30, 12)
 if merlin.attaquer() != 12:
-    print("KO")
+    print("KO1")
 if merlin.attaquer() != 2:     # plus assez de mana : coup de bâton
-    print("KO")
+    print("KO2")
 merlin.boire_potion()
 if merlin.get_mana() != 12:
-    print("KO")
+    print("KO3")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
 # ...

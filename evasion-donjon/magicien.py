@@ -6,21 +6,24 @@ class Magicien(Personnage):
 
     def __init__(self, nom: str, pv: int, mana: int) -> None:
         # À COMPLÉTER : attributs _mana et _mana_max (le mana de départ est aussi le maximum)
-        pass
+        super().__init__(nom,pv)
+        self._mana_max : int = mana
+        self.mana : int = mana
 
     def get_mana(self) -> int:
-        # À COMPLÉTER
-        pass
+        return self.mana
 
     def attaquer(self) -> int:
-        # À COMPLÉTER
-        pass
+        if self.get_mana() >= 5 :
+            self.mana -= 5
+            return 12
+        
+        return 2
 
     def boire_potion(self) -> None:
-        # À COMPLÉTER : comme tout le monde (appeler la méthode du parent)... ET le mana revient au maximum
-        pass
+        self.mana = self._mana_max
+        super().boire_potion()
 
     def __str__(self) -> str:
         # Exemple : "Merlin (30/30 PV) [40 mana]"
-        # À COMPLÉTER
-        pass
+        return f"{self.get_nom()} ({self.get_pv()}/{self._pv_max}) [{self.get_mana()} mana]"

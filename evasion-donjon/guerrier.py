@@ -24,3 +24,7 @@ class Guerrier(Personnage):
             super().subir_degats(0)
         else :
             super().subir_degats(degats)
+
+    def __str__(self) -> str:
+        # Exemple : "Merlin (30/30 PV) [40 mana]"
+        return f"{self.get_nom()} ({self.get_pv()}/{self._pv_max}) [{self.get_mana()} force]"
