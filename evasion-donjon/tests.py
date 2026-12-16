@@ -27,16 +27,21 @@ if merlin.get_mana() != 12:
     print("KO3")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
+# consomme une flèche : touche (10 dégâts) avec une probabilité égale à sa dextérité, sinon 0 ; sans flèche : coup de dague (2 dégâts)
 print("avec Robin")
-robin = Archer("Robin", 30, 12)
-if robin.attaquer() != 12:
+robin = Archer("Robin", 40, 1.0, 1)   # dextérité 1.0 : il touche toujours (test déterministe)
+if robin.attaquer() != 10:
     print("KO1")
-if robin.get_fleches() != 2:     # plus assez de flèches
+if robin.get_fleches() != 0:          # la flèche a été consommée
     print("KO2")
-robin.boire_potion()
-if robin.get_mana() != 12:
+if robin.attaquer() != 2:             # plus de flèche : coup de dague
     print("KO3")
-
+robin.subir_degats(20)
+robin.boire_potion()
+if robin.get_pv() != 35:              # 40 - 20 + 15
+    print("KO4")
+if robin.get_fleches() != 0:          # la potion ne rend pas de flèches
+    print("KO5")
 
 # Jalon 2 : enlever les # devant les lignes suivantes
 # print("Jalon 2")
