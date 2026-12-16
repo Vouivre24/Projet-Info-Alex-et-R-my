@@ -101,14 +101,25 @@ class Labyrinthe:
                     print(Fore.GREEN + DRAGON + Style.RESET_ALL, end="")
                 elif i[0] == SQUELETTE :
                     print(Fore.YELLOW + SQUELETTE + Style.RESET_ALL, end="")
-                elif i[0] == "GOBELIN" :
-                    print(Fore.LIGHTGREEN_EX + "GOBELIN" + Style.RESET_ALL, end="")
+                elif i[0] == GOBELIN :
+                    print(Fore.LIGHTGREEN_EX + GOBELIN + Style.RESET_ALL, end="")
                 elif i[0] == PERSONNAGE :
                     print(Fore.LIGHTBLUE_EX + PERSONNAGE + Style.RESET_ALL, end="")
                 else:
                     print("?", end="")
             a += 1
-            print("")    
+            print("")
+
+    def voisin(self, position : tuple[int,int]) -> list[tuple[int, int]] :
+        if self.get_case(position[0]-1,position[1]) != MUR: #Nord
+            self.voisin_position.append((position[0]-1,position[1]))
+        if self.get_case(position[0],position[1]+1) != MUR: #Est
+            self.voisin_position.append((position[0],position[1]+1))       
+        if self.get_case(position[0]+1,position[1]) != MUR: #Sud
+            self.voisin_position.append((position[0]+1,position[1]))
+        if self.get_case(position[0],position[1]-1) != MUR: #Ouest
+            self.voisin_position.append((position[0],position[1]-1))
+        return self.voisin_position #liste de tuple
 
 #pour faire des tests
 if __name__ == "__main__":

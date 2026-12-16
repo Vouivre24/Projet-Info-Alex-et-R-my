@@ -5,7 +5,7 @@ import time
 from guerrier import Guerrier
 from monstre import BESTIAIRE, creer_monstre
 from labyrinthe import Labyrinthe, POTION, SORTIE
-from jeu import entrer_case
+import jeu
 from noeud import Noeud
 
 
@@ -18,10 +18,19 @@ class Agent:
         """Construit l'arbre des chemins, niveau par niveau, à partir du départ (la racine).
         Chaque case n'apparaît qu'UNE fois dans l'arbre (voir le pseudo-code dans le sujet).
         Étape 6 : les cases dont le symbole est dans `eviter` sont traitées comme des murs."""
-        racine = Noeud(self._labyrinthe.get_depart())
-        deja_dans_arbre: list[tuple[int, int]] = [racine.get_position()]
+        racine = Noeud(self._labyrinthe.get_depart(), None)
+        deja_vu: list[tuple[int, int]] = [racine.get_position()]
         file: list[Noeud] = [racine]          # la file du TD9-10 : enfiler = append, défiler = pop(0)
-        # À COMPLÉTER
+        racine.ajouter_enfant()
+        while file != None :
+            node: Noeud = file.pop(0)
+            voisin: list[tuple[int,int]] = self._labyrinthe.voisin(node.get_position()) # Récupère chaque élément de la liste des voisins accessible
+            for C in voisin :
+                if C not in deja_vu :
+                    enfant: Noeud = Noeud(C,node)
+                    file.append(C)
+                    deja_vu.append(C)
+                    node.ajouter_enfant(enfant)
         return racine
 
     def chercher_sortie(self, racine: Noeud) -> Noeud | None:
