@@ -27,7 +27,15 @@ if merlin.get_mana() != 12:
     print("KO3")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
-# ...
+print("avec Robin")
+robin = Archer("Robin", 30, 12)
+if robin.attaquer() != 12:
+    print("KO1")
+if robin.get_fleches() != 2:     # plus assez de flèches
+    print("KO2")
+robin.boire_potion()
+if robin.get_mana() != 12:
+    print("KO3")
 
 
 # Jalon 2 : enlever les # devant les lignes suivantes
