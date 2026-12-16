@@ -90,7 +90,7 @@ class Labyrinthe:
                 if i[0] == VIDE:
                     print(Fore.WHITE + VIDE + Style.RESET_ALL, end="")
                 elif i[0] == MUR:
-                    print(Fore.BROWN + MUR + Style.RESET_ALL, end="")
+                    print(Fore.MAGENTA + MUR + Style.RESET_ALL, end="")
                 elif i[0] == DEPART:
                     print(Fore.ORANGE + DEPART + Style.RESET_ALL, end="")
                 elif i[0] == SORTIE :
@@ -98,13 +98,13 @@ class Labyrinthe:
                 elif i[0] == POTION :
                     print(Fore.RED + POTION + Style.RESET_ALL, end="")
                 elif i[0] == DRAGON :
-                    print(Fore.DARKGREEN + DRAGON + Style.RESET_ALL, end="")
-                elif i[0] == CLE :
+                    print(Fore.GREEN + DRAGON + Style.RESET_ALL, end="")
+                elif i[0] == SQUELETTE :
                     print(Fore.YELLOW + SQUELETTE + Style.RESET_ALL, end="")
                 elif i[0] == "GOBELIN" :
-                    print(Fore.GREEN + "GOBELIN" + Style.RESET_ALL, end="")
+                    print(Fore.LIGHTGREEN_EX + "GOBELIN" + Style.RESET_ALL, end="")
                 elif i[0] == PERSONNAGE :
-                    print(Fore.LIGHTGREEN_EX + PERSONNAGE + Style.RESET_ALL, end="")
+                    print(Fore.LIGHTBLUE_EX + PERSONNAGE + Style.RESET_ALL, end="")
                 else:
                     print("?", end="")
             a += 1
