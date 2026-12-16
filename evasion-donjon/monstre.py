@@ -7,15 +7,20 @@ class Monstre(Personnage):
     """Un monstre inflige des dégâts aléatoires entre degats_min et degats_max."""
 
     def __init__(self, nom: str, pv: int, degats_min: int, degats_max: int) -> None:
-        # À COMPLÉTER
-        pass
+        # 1. Appeler le constructeur du parent avec le nom et les PV
+        super().__init__(...)
+        # 2. Stocker les deux attributs propres au monstre (protégés, avec leur type)
+        # Les attributs degats_min et degats_max sont protégés, d'ou le '_' devant
+        self._degats_min: int = degats_min
+        self._degats_max: int = degats_max
 
     def get_degats_max(self) -> int:
-        # À COMPLÉTER
+        # Ici on utilise le principe d'encapsulation, afin d'atteindre une donnée qui est normalement protégée
+        return self._degats_max
         pass
 
     def attaquer(self) -> int:
-        # À COMPLÉTER : un nombre entier au hasard entre degats_min et degats_max -> random.randint(a, b)
+        return random.randint(self._degats_min, self._degats_max) # prendre un nb entier random entre degats_min et degats_max
         pass
 
 
