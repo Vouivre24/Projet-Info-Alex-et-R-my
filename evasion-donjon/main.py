@@ -54,7 +54,7 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
             return
 
         # 3. La destination
-        _, d_ligne, d_colonne = DIRECTIONS[touche]
+        nom, d_ligne, d_colonne = DIRECTIONS[touche]
         destination = (position[0] + d_ligne, position[1] + d_colonne)
 
         # 4. Les règles
