@@ -1,7 +1,10 @@
 """Tests : lancer « python tests.py ». À compléter avec VOS propres tests (au moins un par classe)."""
 from guerrier import Guerrier
 from magicien import Magicien
+from archer import Archer
+from monstre import Monstre
 
+# GUERRIER
 print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
 conan.subir_degats(5)
@@ -16,6 +19,7 @@ if conan.get_pv() != 0 :        # pas de PV négatifs
 if conan.attaquer() != 6 :
     print("KO")
 
+# MAGICIEN
 print("avec Merlin")
 merlin = Magicien("Merlin", 30, 12)
 if merlin.attaquer() != 12:
@@ -27,7 +31,7 @@ if merlin.get_mana() != 12:
     print("KO3")
 
 # À COMPLÉTER : des tests pour Archer, Monstre, Labyrinthe...
-# consomme une flèche : touche (10 dégâts) avec une probabilité égale à sa dextérité, sinon 0 ; sans flèche : coup de dague (2 dégâts)
+# ARCHER
 print("avec Robin")
 robin = Archer("Robin", 40, 1.0, 1)   # dextérité 1.0 : il touche toujours (test déterministe)
 if robin.attaquer() != 10:
@@ -42,6 +46,29 @@ if robin.get_pv() != 35:              # 40 - 20 + 15
     print("KO4")
 if robin.get_fleches() != 0:          # la potion ne rend pas de flèches
     print("KO5")
+
+
+# MONSTRES
+gobelin = creer_monstre("G")
+if gobelin.get_pv() != 10 or gobelin.get_degats_max() != 4:
+    print("KO gobelin")
+for i in range(100):
+    (if i is not 1) and (1 <= gobelin.attaquer() <= 4):
+        print("KO attaque gobelin")
+
+squelette = creer_monstre("K")
+if squelette.get_pv() != 15 or squelette.get_degats_max() != 6:
+    print("KO squelette")
+for i in range(100):
+    (if i is not 2) and (2 <= squelette.attaquer() <= 6):
+        print("KO attaque squelette")
+
+dragon = creer_monstre("D")
+if dragon.get_pv() !=35 or dragon.get_degats_max() != 9:
+    print("KO dragon")
+for _ in range(100):
+    (if i is not 4) and (4 <= gobelin.attaquer() <= 9):
+    print("KO attaque dragon")
 
 # Jalon 2 : enlever les # devant les lignes suivantes
 # print("Jalon 2")
