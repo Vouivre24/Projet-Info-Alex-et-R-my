@@ -12,8 +12,9 @@ DEPART = "H"
 SORTIE = "S"
 POTION = "P"
 PERSONNAGE = "@"
-PORTE = "D"
-CLE = "K"
+DRAGON = "D"
+SQUELETTE = "K"
+GOBELIN = "G"
 
 # touche -> (nom de la direction, déplacement en ligne, déplacement en colonne)
 DIRECTIONS: dict[str, tuple[str, int, int]] = {
@@ -84,19 +85,19 @@ class Labyrinthe:
                 if i[0] == VIDE:
                     print(Fore.WHITE + VIDE + Style.RESET_ALL, end="")
                 elif i[0] == MUR:
-                    print(MUR, end="")
+                    print(Fore.BROWN + MUR + Style.RESET_ALL, end="")
                 elif i[0] == DEPART:
-                    print(DEPART, end="")
+                    print(Fore.ORANGE + DEPART + Style.RESET_ALL, end="")
                 elif i[0] == SORTIE :
-                    print(SORTIE, end="")
+                    print(Fore.BLUE + SORTIE + Style.RESET_ALL, end="")
                 elif i[0] == POTION :
                     print(Fore.RED + POTION + Style.RESET_ALL, end="")
-                elif i[0] == PORTE :
-                    print(PORTE, end="")
+                elif i[0] == DRAGON :
+                    print(Fore.DARKGREEN + DRAGON + Style.RESET_ALL, end="")
                 elif i[0] == CLE :
-                    print(Fore.YELLOW + CLE + Style.RESET_ALL, end="")
-                elif i[0] == "G" :
-                    print(Fore.GREEN + "G" + Style.RESET_ALL, end="")
+                    print(Fore.YELLOW + SQUELETTE + Style.RESET_ALL, end="")
+                elif i[0] == "GOBELIN" :
+                    print(Fore.GREEN + "GOBELIN" + Style.RESET_ALL, end="")
                 elif i[0] == PERSONNAGE :
                     print(Fore.LIGHTGREEN_EX + PERSONNAGE + Style.RESET_ALL, end="")
                 else:
