@@ -19,8 +19,9 @@ def choisir(question: str, reponses: list[str]) -> str:
 def choisir_heros() -> Personnage:
     """Demande la classe et le nom du héros, et le crée.
     Héros conseillés : Guerrier(nom, 40, 6), Archer(nom, 40, 0.85, 15), Magicien(nom, 30, 40)."""
-    choix = choisir("Votre héros : 1. Guerrier   2. Archer   3. Magicien\n> ", ["1", "2", "3"])
-    nom = input("Son nom : ").strip()
+    choix = choisir("Votre héros : 1. Guerrier   2. Archer   3. Magicien\n> ", ["1", "2", "3"]) #affiche le choix possible des héros
+    nom = input("Son nom : ").strip() #interaction utilisateur : nom du héros
+    # déclinaison des choix / processus logique : si 1 on associe à ..., ou si 2 on associe à ..., sinon ...
     if choix == "1":
         return Guerrier(nom, 40, 6)
     if choix == "2":
@@ -59,8 +60,8 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
 
         # 4. Les règles
         if entrer_case(heros, labyrinthe, destination):
-            position = destination
-            if labyrinthe.get_case(position[0], position[1]) == SORTIE:
+            position = destination # déinfir la position du personnage
+            if labyrinthe.get_case(position[0], position[1]) == SORTIE: # get_case retourne le caractère de la case : "#", ".", "P", "S", etc.
                 print("VICTOIRE !")
                 return
 
@@ -79,9 +80,10 @@ def main() -> None:
     else:
         labyrinthe = Labyrinthe("niveaux/niveau2.txt")
 
+    # JALON 2
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
-    elif mode == "3":
+    elif mode == "3": 
         agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
         agent.suivre(agent.plus_court_chemin())
     else:
