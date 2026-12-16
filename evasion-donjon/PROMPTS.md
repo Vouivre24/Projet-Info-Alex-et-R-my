@@ -35,8 +35,34 @@ collé au début de chaque conversation ChatGPT)
 - **Résultat** : un contour général pour code monstre.py, mais aussi une clarification sur quelles fonctions détaillées précisément, et un "guideline" pour le code tests.
 - **Gardé / rejeté** : Ce que j'ai accepté : la structure générale de la classe et les quelques fonctions proposées afin d'affiner cette structure ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car de manière similaire à l'entrée 1, ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, j'ai refusé le code exemple proposé automatiquement par Claude, car il ne me semblait trop complexe pour être compris par mon niveau de compétences en informatique. Aussi, je n'avais pas l'impression qu'il était complet par rapport à ce que demandait la fiche consigne. 
 - **Vérifié** : J'ai vérifié le code général avec le code test que j'ai écrit, et ça fonctionne.
-- **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour ce genre d'objets, et j'ai compris le détail et la décomposition de certaines fonctions qui me semblaient troubles. 
+- **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour ce genre d'objets, et j'ai compris le détail et la décomposition de certaines fonctions qui me semblaient troubles.
 
+---
+## Entrée 3 - 2026-12-16 - Aide pour définir la structure de jeu.py (auteur B)
+
+- **Objectif** : J'ai écrit un prompt Claude ayant pour but de clarifier la structure de la fonction def combat() dans le jeu.py (règles).
+- **Prompt** :
+  ```
+  À partir du fichier monstre.py, donne-moi une explication sur le fonctionnement général des monstres à partir de la fiche séance, une structure générale du code (lignes et titres détaillés), ainsi que des lignes de code indispensables à la réussite du code et des tests, sans écrire le code test cette fois-ci. 
+  ```
+- **Résultat** : Exemple (une partie de ce que Claude a produit comme réponse au prompt) : # 2. Tant que le héros ET le monstre sont vivants :
+        a) le héros frappe :
+           - degats = heros.attaquer()
+           - monstre.subir_degats(degats)
+           - afficher "Conan inflige 6 dégâts -> Gobelin (4/10 PV)"
+           - si le monstre est mort : afficher " mort !" et sortir de la boucle
+        b) le monstre riposte (seulement s'il est encore vivant) :
+          - noter les PV du héros AVANT
+          - degats = monstre.attaquer()
+          - heros.subir_degats(degats)
+          - calculer pv_perdus = PV avant - PV après
+          - si heros est un Guerrier (isinstance) : afficher le détail
+            "... inflige 3 dégâts - 2 bloqués par l'armure = 1 PV perdus -> ..."
+           sinon : afficher "... inflige 3 dégâts -> ..."
+
+- **Gardé / rejeté** : Ce que j'ai accepté : la structure générale de la classe et les quelques fonctions proposées afin d'affiner cette structure ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car de manière similaire à l'entrée 1, ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, j'ai refusé le code exemple proposé automatiquement par Claude, car il ne me semblait trop complexe pour être compris par mon niveau de compétences en informatique. Aussi, je n'avais pas l'impression qu'il était complet par rapport à ce que demandait la fiche consigne. 
+- **Vérifié** : J'ai vérifié le code général avec le code test que j'ai écrit, et ça fonctionne.
+- **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour ce genre d'objets, et j'ai compris le détail et la décomposition de certaines fonctions qui me semblaient troubles. 
 ---
 
 ## Bilan du jalon 1 (fin du TD13-14)
