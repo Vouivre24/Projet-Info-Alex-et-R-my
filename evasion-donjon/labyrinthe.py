@@ -1,8 +1,9 @@
 import os
-
 from colorama import Fore, Style, just_fix_windows_console
 
 just_fix_windows_console()   # pour que les couleurs marchent dans le terminal Windows
+
+chemin_fichier = chemin_fichier = os.path.join(os.path.dirname(os.path.abspath(__file__)), "niveaux/niveau1.txt")
 
 # Les symboles de la carte
 MUR = "#"
@@ -10,6 +11,9 @@ VIDE = "."
 DEPART = "H"
 SORTIE = "S"
 POTION = "P"
+PERSONNAGE = "@"
+PORTE = "D"
+CLE = "K"
 
 # touche -> (nom de la direction, déplacement en ligne, déplacement en colonne)
 DIRECTIONS: dict[str, tuple[str, int, int]] = {
@@ -17,8 +21,7 @@ DIRECTIONS: dict[str, tuple[str, int, int]] = {
     "s": ("sud", 1, 0),
     "q": ("ouest", 0, -1),
     "d": ("est", 0, 1),
-}
-
+}      
 
 class Labyrinthe:
     """Une grille de caractères lue dans un fichier texte (voir le dossier niveaux/).
@@ -33,34 +36,79 @@ class Labyrinthe:
                 if ligne.strip() != "":                          # on ignore les lignes vides
                     self._grille.append(list(ligne.rstrip("\n")))  # une ligne = une liste de caractères
         self._depart: tuple[int, int] = (0, 0)
-        # À COMPLÉTER : chercher la case DEPART ("H") dans la grille, mémoriser sa position
-        # dans self._depart, et la remplacer par un couloir (VIDE)
+        for l in range(len(self._grille)):
+            for c in range(len(self._grille[l])):
+                if self._grille[l][c] == "H":
+                    self._depart = self._grille[l][c]
+                    self._grille[l][c] = PERSONNAGE
+                
 
     def get_depart(self) -> tuple[int, int]:
         return self._depart
 
     def get_case(self, l: int, c: int) -> str:
         """Le contenu de la case (l, c). En dehors de la grille : on fait comme si c'était un mur."""
-        # À COMPLÉTER
-        pass
+        return self._grille[l][c]
 
     def vider_case(self, l: int, c: int) -> None:
         """La case devient un couloir (monstre vaincu, potion bue)."""
-        # À COMPLÉTER
+        self._grille[l][c] = VIDE
         pass
 
     def decrire(self, position: tuple[int, int]) -> None:
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
         Les passages possibles sont : nord, sud."""
-        # À COMPLÉTER : pour chaque touche de DIRECTIONS, regarder si la case voisine est un mur
-        pass
+        string = "Les passages possibles sont :"
+        direction = []
+        if self.get_case(position[0]-1,position[1]) == VIDE:
+            string += " nord"
+        if self.get_case(position[0],position[1]+1) == VIDE:
+            string += " est"            
+        if self.get_case(position[0]+1,position[1]) == VIDE:
+            string += " sud"
+        if self.get_case(position[0],position[1]-1) == VIDE:
+            string += " ouest"
+        string += "."
+        return string
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
         # À COMPLÉTER. Exemple d'utilisation de colorama :
         #     print(Fore.RED + "G" + Style.RESET_ALL)       # G en rouge, puis retour à la normale
         # Astuce : construire chaque ligne dans une chaîne de caractères (str), puis l'afficher avec print.
-        pass
+        # Parcours du labyrinthe, pour affichage des cases
+        a = 0
+        for L in self._grille:
+            print(a, end=" ")
+            for i in L:
+                if i[0] == VIDE:
+                    print(Fore.WHITE + VIDE + Style.RESET_ALL, end="")
+                elif i[0] == MUR:
+                    print(MUR, end="")
+                elif i[0] == DEPART:
+                    print(DEPART, end="")
+                elif i[0] == SORTIE :
+                    print(SORTIE, end="")
+                elif i[0] == POTION :
+                    print(Fore.RED + POTION + Style.RESET_ALL, end="")
+                elif i[0] == PORTE :
+                    print(PORTE, end="")
+                elif i[0] == CLE :
+                    print(Fore.YELLOW + CLE + Style.RESET_ALL, end="")
+                elif i[0] == "G" :
+                    print(Fore.GREEN + "G" + Style.RESET_ALL, end="")
+                elif i[0] == PERSONNAGE :
+                    print(Fore.LIGHTGREEN_EX + PERSONNAGE + Style.RESET_ALL, end="")
+                else:
+                    print("?", end="")
+            a += 1
+            print("")    
+
+#pour faire des tests
+if __name__ == "__main__":
+    labyrinthe = Labyrinthe("niveaux/niveau1.txt")
+    labyrinthe.afficher(labyrinthe.get_depart())
+
 
     # ---------------- Jalon 2 ----------------
 

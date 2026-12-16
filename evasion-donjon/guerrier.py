@@ -27,4 +27,4 @@ class Guerrier(Personnage):
 
     def __str__(self) -> str:
         # Exemple : "Merlin (30/30 PV) [40 mana]"
-        return f"{self.get_nom()} ({self.get_pv()}/{self._pv_max}) [{self.get_mana()} force]"
+        return f"{self.get_nom()} ({self.get_pv()}/{self._pv_max}) [{self.get_force()} force]"

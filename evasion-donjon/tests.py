@@ -6,15 +6,18 @@ print("avec Conan")
 conan = Guerrier("Conan", 40, 6)
 conan.subir_degats(5)
 if conan.get_pv() != 37 :       # l'armure a absorbé 2 dégâts
-    print("KO")
+    print("KO1")
 conan.subir_degats(1)
 if conan.get_pv() != 37 :       # l'armure a tout absorbé 
-    print("KO")
+    print("KO2")
 conan.subir_degats(100)
 if conan.get_pv() != 0 :        # pas de PV négatifs
-    print("KO")
+    print("KO3")
 if conan.attaquer() != 6 :
-    print("KO")
+    print("KO4")
+if conan.__str__() != "Conan (0/40) [6 force]" :
+    print("KO5")
+
 
 print("avec Merlin")
 merlin = Magicien("Merlin", 30, 12)
