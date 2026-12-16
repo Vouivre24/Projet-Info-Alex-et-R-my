@@ -1,4 +1,5 @@
 # environnement virtuel
 .venv/
+.idea/
 # fichiers compilés automatiquement par Python
 __pycache__/
