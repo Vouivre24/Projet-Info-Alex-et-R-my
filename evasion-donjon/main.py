@@ -21,7 +21,11 @@ def choisir_heros() -> Personnage:
     Héros conseillés : Guerrier(nom, 40, 6), Archer(nom, 40, 0.85, 15), Magicien(nom, 30, 40)."""
     choix = choisir("Votre héros : 1. Guerrier   2. Archer   3. Magicien\n> ", ["1", "2", "3"])
     nom = input("Son nom : ").strip()
-    # À COMPLÉTER
+    if choix == "1":
+        return Guerrier(nom, 40, 6)
+    if choix == "2":
+        return Archer(nom, 40, 0.85, 15)
+    return Magicien(nom, 30, 40)
     pass
 
 
@@ -35,20 +39,54 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
       - si le héros est entré : il change de position ; si c'est la SORTIE -> VICTOIRE !
     Si le héros meurt : GAME OVER."""
     position = labyrinthe.get_depart()
-    # À COMPLÉTER
+    while heros.get_pv() > 0:
+        # 1. La vue
+        if lumiere:
+            labyrinthe.afficher(position)
+        else:
+            labyrinthe.decrire(position)
+        print(heros)
+
+        # 2. La touche pour le déplacement
+        touche = choisir("Déplacement (z/q/s/d), x pour quitter : ", list(DIRECTIONS) + ["x"])
+        if touche == "x":
+            print("Vous quittez le donjon.")
+            return
+
+        # 3. La destination
+        _, d_ligne, d_colonne = DIRECTIONS[touche]
+        destination = (position[0] + d_ligne, position[1] + d_colonne)
+
+        # 4. Les règles
+        if entrer_case(heros, labyrinthe, destination):
+            position = destination
+            if labyrinthe.get_case(position[0], position[1]) == SORTIE:
+                print("VICTOIRE !")
+                return
+
+    print("GAME OVER")
 
 
 def main() -> None:
     print("=== L'Évasion du Donjon ===")
-    mode = choisir("1. Jouer   2. Jouer (mode lumiere)\n> ", ["1", "2"])
-    # Jalon 2 : ajouter au menu  3. Agent : plus court chemin   4. Agent : chemin sûr
+    mode = choisir(
+        "1. Jouer\n2. Jouer (mode lumière)\n3. Agent : plus court chemin\n4. Agent : chemin sûr\n> ",
+        ["1", "2", "3", "4"],
+    )
     niveau = choisir("Niveau 1 ou 2 ? ", ["1", "2"])
     if niveau == "1":
         labyrinthe = Labyrinthe("niveaux/niveau1.txt")
     else:
         labyrinthe = Labyrinthe("niveaux/niveau2.txt")
+
     if mode in ("1", "2"):
         jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
+    elif mode == "3":
+        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        agent.suivre(agent.plus_court_chemin())
+    else:
+        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        agir_en_securite(agent)
 
 
 if __name__ == "__main__":
