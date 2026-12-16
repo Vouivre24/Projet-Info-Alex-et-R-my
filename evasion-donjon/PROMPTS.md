@@ -1,6 +1,6 @@
 # Journal d'utilisation de l'IA (prompt log) - L'Évasion du Donjon
 
-Binôme : Prénom NOM (A) - Prénom NOM (B)
+Binôme : Rémy LEBOURG (A) - Alexandra SCHULZ (B)
 Outil(s) d'IA utilisé(s) : (ex. Copilot, Claude, ChatGPT... dans VS Code ou dans le navigateur)
 **AGENTS.md donné à l'IA (OBLIGATOIRE)** : comment ? (ex. lu automatiquement par Copilot / copié en CLAUDE.md /
 collé au début de chaque conversation ChatGPT)
@@ -11,25 +11,58 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 1 - AAAA-MM-JJ - Titre court (auteur : A ou B)
+## Entrée 1 - 2026-12-11 - Aide pour définir Archer (auteur B)
 
-- **Objectif** : ce que je voulais obtenir
-- **Prompt** (copier le prompt exact) :
+- **Objectif** : Je voulais obtenir des explications sur les attendus et une structure générale de la classe, ainsi que des indications sur certaines lignes de code que je pourrais implémenter.
+- **Prompt** :
   ```
-  ...
+  À partir du fichier archer.py, donne-moi une explication sur le fonctionnement du personnage, une structure générale du code (lignes et titres détaillés), ainsi que des lignes de code indispensables à la réussite du code et des tests. 
   ```
-- **Résultat** : ce que l'IA a produit (résumé, fichiers modifiés)
-- **Gardé / rejeté** : ce que j'ai accepté, ce que j'ai refusé, et pourquoi
-- **Vérifié** : comment j'ai vérifié (assert, partie jouée, débogueur...)
-- **Appris** : ce que j'ai compris grâce à cet échange
+- **Résultat** : un contour général pour coder archer.py, et des références de cours (notamment sur l'encapsulation), mais aussi une clarification sur quelles fonctions il fallait éviter de mettre 2 fois (e.g. boire_potion car déjà inclus dans personnage.py), et un code complet pour les tests.
+- **Gardé / rejeté** : Ce que j'ai accepté : le contour général + les conseils pour el code de archer.py que j'ai ensuite aussi appliqué à magicien.py ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, j'ai refusé le code test proposé automatiquement par Claude, car (1) il n'était pas homogène avec ce qu'avait fait Rémy, et (2) il ne correspondait pas aux tests évoqué dans la fiche séance. 
+- **Vérifié** : J'ai vérifié le code général avec la structure de Claude via le code test que j'ai écrit, et le code que j'ai écrit selon les grandes lignes de Claude fonctionne
+- **Appris** : J'ai approfondi ma compréhension des encapsulations, et des super.__init, ainsi que la structure générale d'un personnage avec les différentes fonctions, que j'ai pu appliquer dans la classe magicien. 
 
 ---
 
-## Entrée 2 - AAAA-MM-JJ - Codé sans IA : ...
+## Entrée 2 - 2026-12-16 - Aide pour définir les monstres (auteur B)
 
-- **Ce que j'ai codé moi-même** :
-- **Difficulté rencontrée et comment je l'ai résolue** :
+- **Objectif** : Je souhaitais clarifier les objectifs et obtenir une architecture générale de à quoi doit ressembler la classe Monstre.
+- **Prompt** :
+  ```
+  À partir du fichier monstre.py, donne-moi une explication sur le fonctionnement général des monstres à partir de la fiche séance, une structure générale du code (lignes et titres détaillés), ainsi que des lignes de code indispensables à la réussite du code et des tests, sans écrire le code test cette fois-ci. 
+  ```
+- **Résultat** : un contour général pour code monstre.py, mais aussi une clarification sur quelles fonctions détaillées précisément, et un "guideline" pour le code tests.
+- **Gardé / rejeté** : Ce que j'ai accepté : la structure générale de la classe et les quelques fonctions proposées afin d'affiner cette structure ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car de manière similaire à l'entrée 1, ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, j'ai refusé le code exemple proposé automatiquement par Claude, car il ne me semblait trop complexe pour être compris par mon niveau de compétences en informatique. Aussi, je n'avais pas l'impression qu'il était complet par rapport à ce que demandait la fiche consigne. 
+- **Vérifié** : J'ai vérifié le code général avec le code test que j'ai écrit, et ça fonctionne.
+- **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour ce genre d'objets, et j'ai compris le détail et la décomposition de certaines fonctions qui me semblaient troubles.
 
+---
+## Entrée 3 - 2026-12-16 - Aide pour définir la structure de jeu.py (auteur B)
+
+- **Objectif** : J'ai écrit un prompt Claude ayant pour but de clarifier la structure de la fonction def combat() dans le jeu.py (règles).
+- **Prompt** :
+  ```
+  À partir du fichier jeu.py, détailler, comme pour monstre.py et archer.py la structure générale et les grandes lignes pour coder la fonction "def combat()". J'ai besoin de : comprendre les étapes différentes, les fonctions importantes à inclure absolument, et ce que doit faire chaque partie, ce que chaque partie porte comme conséquences.
+  ```
+- **Résultat** : Exemple (une partie de ce que Claude a produit comme réponse au prompt) : # 2. Tant que le héros ET le monstre sont vivants :
+        a) le héros frappe :
+           - degats = heros.attaquer()
+           - monstre.subir_degats(degats)
+           - afficher "Conan inflige 6 dégâts -> Gobelin (4/10 PV)"
+           - si le monstre est mort : afficher " mort !" et sortir de la boucle
+        b) le monstre riposte (seulement s'il est encore vivant) :
+          - noter les PV du héros AVANT
+          - degats = monstre.attaquer()
+          - heros.subir_degats(degats)
+          - calculer pv_perdus = PV avant - PV après
+          - si heros est un Guerrier (isinstance) : afficher le détail
+            "... inflige 3 dégâts - 2 bloqués par l'armure = 1 PV perdus -> ..."
+           sinon : afficher "... inflige 3 dégâts -> ..."
+
+- **Gardé / rejeté** : Ce que j'ai accepté : la structure générale de la classe et les quelques fonctions proposées afin d'affiner cette structure ; Ce que j'ai refusé : je n'ai rien refusé de particulier dans cette partie, car Claude ne m'a pas donné de code à proprement parler, mais j'ai essayé de faire varier les titres en ayant une meilleure compréhension de la fiche consigne.
+- **Vérifié** : Aucune vérification nécessaire pour cette étape, j'ai simplement écrit le code, et ça a fonctionné avec les tests de la fin du Jalon 1. 
+- **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour la fonction, et en ayant cette structure en tête, j'ai réussi à décomposer de manière similaire les différentes situations / différents cas me permettant d'obtenir main.py, qui est très itérative (suite logique de questions "if").
 ---
 
 ## Bilan du jalon 1 (fin du TD13-14)
