@@ -11,7 +11,7 @@ collé au début de chaque conversation ChatGPT)
 
 ---
 
-## Entrée 1 - 2026-12-11 - Aide pour définir Archer (auteur : B)
+## Entrée 1 - 2026-12-11 - Aide pour définir Archer (auteur B)
 
 - **Objectif** : Je voulais obtenir des explications sur les attendus et une structure générale de la classe, ainsi que des indications sur certaines lignes de code que je pourrais implémenter.
 - **Prompt** :
@@ -33,7 +33,7 @@ collé au début de chaque conversation ChatGPT)
   À partir du fichier monstre.py, donne-moi une explication sur le fonctionnement général des monstres à partir de la fiche séance, une structure générale du code (lignes et titres détaillés), ainsi que des lignes de code indispensables à la réussite du code et des tests, sans écrire le code test cette fois-ci. 
   ```
 - **Résultat** : un contour général pour code monstre.py, mais aussi une clarification sur quelles fonctions détaillées précisément, et un "guideline" pour le code tests.
-- **Gardé / rejeté** : Ce que j'ai accepté : ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car similairement à l'entrée 1, ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, j'ai refusé le code exemple proposé automatiquement par Claude, car il ne me semblait trop complexe pour être compris par mon niveau de compétences en informatique. Aussi, je n'avais pas l'impression qu'il était complet par rapport à ce que demandait la fiche consigne. 
+- **Gardé / rejeté** : Ce que j'ai accepté : la structure générale de la classe et les quelques fonctions proposées afin d'affiner cette structure ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car de manière similaire à l'entrée 1, ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, j'ai refusé le code exemple proposé automatiquement par Claude, car il ne me semblait trop complexe pour être compris par mon niveau de compétences en informatique. Aussi, je n'avais pas l'impression qu'il était complet par rapport à ce que demandait la fiche consigne. 
 - **Vérifié** : J'ai vérifié le code général avec le code test que j'ai écrit, et ça fonctionne.
 - **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour ce genre d'objets, et j'ai compris le détail et la décomposition de certaines fonctions qui me semblaient troubles. 
 
