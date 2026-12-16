@@ -41,6 +41,7 @@ class Labyrinthe:
                 if self._grille[l][c] == "H":
                     self._depart = self._grille[l][c]
                     self._grille[l][c] = PERSONNAGE
+        self.voisin_position : list = []
                 
 
     def get_depart(self) -> tuple[int, int]:
@@ -56,20 +57,24 @@ class Labyrinthe:
         pass
 
     def decrire(self, position: tuple[int, int]) -> None:
+        self.voisin_position = []
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
         Les passages possibles sont : nord, sud."""
         string = "Les passages possibles sont :"
         direction = []
         if self.get_case(position[0]-1,position[1]) == VIDE:
             string += " nord"
+            self.voisin_position.append("N")
         if self.get_case(position[0],position[1]+1) == VIDE:
-            string += " est"            
+            string += " est"
+            self.voisin_position.append("E")       
         if self.get_case(position[0]+1,position[1]) == VIDE:
             string += " sud"
+            self.voisin_position.append("S")
         if self.get_case(position[0],position[1]-1) == VIDE:
             string += " ouest"
+            self.voisin_position.append("O")
         string += "."
-        return string
 
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""
