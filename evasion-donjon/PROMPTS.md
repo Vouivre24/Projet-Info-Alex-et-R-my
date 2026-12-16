@@ -43,7 +43,7 @@ collé au début de chaque conversation ChatGPT)
 - **Objectif** : J'ai écrit un prompt Claude ayant pour but de clarifier la structure de la fonction def combat() dans le jeu.py (règles).
 - **Prompt** :
   ```
-  À partir du fichier monstre.py, donne-moi une explication sur le fonctionnement général des monstres à partir de la fiche séance, une structure générale du code (lignes et titres détaillés), ainsi que des lignes de code indispensables à la réussite du code et des tests, sans écrire le code test cette fois-ci. 
+  À partir du fichier jeu.py, détailler, comme pour monstre.py et archer.py la structure générale et les grandes lignes pour coder la fonction "def combat()". J'ai besoin de : comprendre les étapes différentes, les fonctions importantes à inclure absolument, et ce que doit faire chaque partie, ce que chaque partie porte comme conséquences.
   ```
 - **Résultat** : Exemple (une partie de ce que Claude a produit comme réponse au prompt) : # 2. Tant que le héros ET le monstre sont vivants :
         a) le héros frappe :
@@ -60,9 +60,9 @@ collé au début de chaque conversation ChatGPT)
             "... inflige 3 dégâts - 2 bloqués par l'armure = 1 PV perdus -> ..."
            sinon : afficher "... inflige 3 dégâts -> ..."
 
-- **Gardé / rejeté** : Ce que j'ai accepté : la structure générale de la classe et les quelques fonctions proposées afin d'affiner cette structure ; Ce que j'ai refusé : j'ai refusé certains grands thèmes décrits dans la structure, car de manière similaire à l'entrée 1, ils ne reprenaient pas correctement, je trouve, le concept évoqué dans la fiche de consigne. Aussi, j'ai refusé le code exemple proposé automatiquement par Claude, car il ne me semblait trop complexe pour être compris par mon niveau de compétences en informatique. Aussi, je n'avais pas l'impression qu'il était complet par rapport à ce que demandait la fiche consigne. 
-- **Vérifié** : J'ai vérifié le code général avec le code test que j'ai écrit, et ça fonctionne.
-- **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour ce genre d'objets, et j'ai compris le détail et la décomposition de certaines fonctions qui me semblaient troubles. 
+- **Gardé / rejeté** : Ce que j'ai accepté : la structure générale de la classe et les quelques fonctions proposées afin d'affiner cette structure ; Ce que j'ai refusé : je n'ai rien refusé de particulier dans cette partie, car Claude ne m'a pas donné de code à proprement parler, mais j'ai essayé de faire varier les titres en ayant une meilleure compréhension de la fiche consigne.
+- **Vérifié** : Aucune vérification nécessaire pour cette étape, j'ai simplement écrit le code, et ça a fonctionné avec les tests de la fin du Jalon 1. 
+- **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour la fonction, et en ayant cette structure en tête, j'ai réussi à décomposer de manière similaire les différentes situations / différents cas me permettant d'obtenir main.py, qui est très itérative (suite logique de questions "if").
 ---
 
 ## Bilan du jalon 1 (fin du TD13-14)
