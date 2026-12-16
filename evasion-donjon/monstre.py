@@ -8,7 +8,7 @@ class Monstre(Personnage):
 
     def __init__(self, nom: str, pv: int, degats_min: int, degats_max: int) -> None:
         # 1. Appeler le constructeur du parent avec le nom et les PV
-        super().__init__(...)
+        super().__init__(nom, pv)
         # 2. Stocker les deux attributs propres au monstre (protégés, avec leur type)
         # Les attributs degats_min et degats_max sont protégés, d'ou le '_' devant
         self._degats_min: int = degats_min

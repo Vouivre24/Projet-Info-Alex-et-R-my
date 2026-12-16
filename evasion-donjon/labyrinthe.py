@@ -1,5 +1,5 @@
 import os
-from colorama import Fore, Style, just_fix_windows_console
+from colorama import Back, Fore, Style, just_fix_windows_console
 
 just_fix_windows_console()   # pour que les couleurs marchent dans le terminal Windows
 
@@ -36,14 +36,13 @@ class Labyrinthe:
             for ligne in fichier:
                 if ligne.strip() != "":                          # on ignore les lignes vides
                     self._grille.append(list(ligne.rstrip("\n")))  # une ligne = une liste de caractères
-        self._depart: tuple[int, int] = (0, 0)
+        self._depart: tuple[int, int] = (0, 0)        
         for l in range(len(self._grille)):
             for c in range(len(self._grille[l])):
                 if self._grille[l][c] == "H":
-                    self._depart = self._grille[l][c]
+                    self._depart = (l,c)
                     self._grille[l][c] = PERSONNAGE
         self.voisin_position : list = []
-                
 
     def get_depart(self) -> tuple[int, int]:
         return self._depart
@@ -84,13 +83,15 @@ class Labyrinthe:
         # Astuce : construire chaque ligne dans une chaîne de caractères (str), puis l'afficher avec print.
         # Parcours du labyrinthe, pour affichage des cases
         a = 0
+        Case = self.get_case(position_heros[0],position_heros[1])
+        self._grille[position_heros[0]][position_heros[1]] = PERSONNAGE
         for L in self._grille:
             print(a, end=" ")
             for i in L:
                 if i[0] == VIDE:
                     print(Fore.WHITE + VIDE + Style.RESET_ALL, end="")
                 elif i[0] == MUR:
-                    print(Fore.MAGENTA + MUR + Style.RESET_ALL, end="")
+                    print("\033[1;38;2;181;181;181;48;2;153;0;0m" + MUR + Style.RESET_ALL, end="") #Mur en gris code couleur ANSI
                 elif i[0] == DEPART:
                     print(Fore.ORANGE + DEPART + Style.RESET_ALL, end="")
                 elif i[0] == SORTIE :
@@ -106,11 +107,13 @@ class Labyrinthe:
                 elif i[0] == PERSONNAGE :
                     print(Fore.LIGHTBLUE_EX + PERSONNAGE + Style.RESET_ALL, end="")
                 else:
-                    print("?", end="")
+                    print(Back.MAGENTA + Fore.BLACK + "?" + Style.RESET_ALL, end="")
             a += 1
             print("")
+        self._grille[position_heros[0]][position_heros[1]] = Case
 
     def voisin(self, position : tuple[int,int]) -> list[tuple[int, int]] :
+        self.voisin_position = []
         if self.get_case(position[0]-1,position[1]) != MUR: #Nord
             self.voisin_position.append((position[0]-1,position[1]))
         if self.get_case(position[0],position[1]+1) != MUR: #Est
