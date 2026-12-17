@@ -31,7 +31,7 @@ def choisir_heros() -> Personnage:
     pass
 
 
-def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
+def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: str) -> None:
     """Jalon 1 : la boucle de jeu, le joueur se déplace à la main.
     Tant que le héros est vivant :
       - afficher la vue du héros (labyrinthe.decrire) ou, en mode lumiere, toute la carte (labyrinthe.afficher),
@@ -43,7 +43,9 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
     position = labyrinthe.get_depart()
     while heros.get_pv() > 0:
         # 1. La vue
-        if lumiere:
+        if lumiere == "2":
+            labyrinthe.afficher(position)
+        if lumiere == "5":
             labyrinthe.afficher(position)
         else:
             labyrinthe.decrire(position)
@@ -73,18 +75,24 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: bool) -> None:
 def main() -> None:
     print("=== L'Évasion du Donjon ===")
     mode = choisir(
-        "1. Jouer\n2. Jouer (mode lumière)\n3. Agent : plus court chemin\n4. Agent : chemin sûr\n> ",
-        ["1", "2", "3", "4"],
+        "1. Jouer\n2. Jouer (mode lumière)\n3. Agent : plus court chemin\n4. Agent : chemin sûr\n5. Jouer (Fog of war)\n> ",
+        ["1", "2", "3", "4", "5"],
     )
     niveau = choisir("Niveau 1 ou 2 ? ", ["1", "2"])
-    if niveau == "1":
-        labyrinthe = Labyrinthe("niveaux/niveau1.txt")
-    else:
-        labyrinthe = Labyrinthe("niveaux/niveau2.txt")
+    if mode == "5":
+        if niveau == "1":
+            labyrinthe = Labyrinthe("niveaux/niveau1.txt",False)
+        else:
+            labyrinthe = Labyrinthe("niveaux/niveau2.txt",False)
+    else :
+        if niveau == "1":
+            labyrinthe = Labyrinthe("niveaux/niveau1.txt",True)
+        else:
+            labyrinthe = Labyrinthe("niveaux/niveau2.txt",True)
 
     # JALON 2
-    if mode in ("1", "2"):
-        jouer(choisir_heros(), labyrinthe, lumiere=(mode == "2"))
+    if mode in ("1", "2", "5"):
+        jouer(choisir_heros(), labyrinthe, mode)
     elif mode == "3": 
         agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
         agent.suivre(agent.plus_court_chemin())
