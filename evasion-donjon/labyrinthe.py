@@ -41,7 +41,7 @@ class Labyrinthe:
             for c in range(len(self._grille[l])):
                 if self._grille[l][c] == "H":
                     self._depart = (l,c)
-                    self._grille[l][c] = PERSONNAGE
+                    self._grille[l][c] = DEPART
         self.voisin_position : list = []
 
     def get_depart(self) -> tuple[int, int]:
@@ -93,7 +93,7 @@ class Labyrinthe:
                 elif i[0] == MUR:
                     print("\033[1;38;2;181;181;181;48;2;153;0;0m" + MUR + Style.RESET_ALL, end="") #Mur en gris code couleur ANSI
                 elif i[0] == DEPART:
-                    print(Fore.ORANGE + DEPART + Style.RESET_ALL, end="")
+                    print("\033[1;38;2;255;149;0m" + DEPART + Style.RESET_ALL, end="")
                 elif i[0] == SORTIE :
                     print(Fore.BLUE + SORTIE + Style.RESET_ALL, end="")
                 elif i[0] == POTION :
