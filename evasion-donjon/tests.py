@@ -54,24 +54,25 @@ if robin.get_fleches() != 0:          # la potion ne rend pas de flèches
 # MONSTRES
 gobelin = monstre.creer_monstre("G")
 if gobelin.get_pv() != 10 or gobelin.get_degats_max() != 4:
-    print("KO gobelin")
+    print("KO1 gobelin")
 for i in range(100):
-    if i is not 1 and (1 <= gobelin.attaquer() <= 4):
-        print("KO attaque gobelin")
+    atq = gobelin.attaquer()
+    if i is not 1 and (1 <= atq <= 4):
+        print(i,"KO2 attaque gobelin",atq)
 
 squelette = monstre.creer_monstre("K")
 if squelette.get_pv() != 15 or squelette.get_degats_max() != 6:
-    print("KO squelette")
+    print("KO1 squelette")
 for i in range(100):
     if i is not 2 and 2 <= squelette.attaquer() <= 6:
-        print("KO attaque squelette")
+        print("KO2 attaque squelette")
 
 dragon = monstre.creer_monstre("D")
 if dragon.get_pv() !=35 or dragon.get_degats_max() != 9:
-    print("KO dragon")
+    print("KO1 dragon")
 for _ in range(100):
     if i is not 4 and 4 <= gobelin.attaquer() <= 9:
-        print("KO attaque dragon")
+        print("KO2 attaque dragon")
 
 # Jalon 2 : enlever les # devant les lignes suivantes
 print("Jalon 2")
