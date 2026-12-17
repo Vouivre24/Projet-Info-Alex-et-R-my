@@ -1,11 +1,10 @@
 """JALON 2 : un agent qui connaît toute la carte et joue tout seul (toujours un Guerrier)."""
 import math
 import time
-
+from jeu import entrer_case
 from guerrier import Guerrier
 from monstre import BESTIAIRE, creer_monstre
 from labyrinthe import Labyrinthe, POTION, SORTIE, DEPART
-import jeu
 from noeud import Noeud
 
 
@@ -68,8 +67,15 @@ class Agent:
         """Joue le chemin pour de vrai, case par case, avec entrer_case() (les mêmes règles que le joueur),
         en affichant toute la carte à chaque pas (time.sleep(pause) pour avoir le temps de voir).
         S'arrête si le héros meurt ou atteint la sortie."""
-        
-        pass
+        for destination in chemin:
+            if entrer_case(self._heros, self._labyrinthe, destination):
+                self._labyrinthe.afficher(destination)
+                if self._heros.get_pv() <= 0 :
+                    print("Game Over")
+                    return
+                print(self._heros)
+                time.sleep(pause)
+        print("Victoire")            
 
     # ---------------- Étape 6 : le chemin sûr ----------------
 
@@ -79,12 +85,17 @@ class Agent:
         donc le monstre riposte (tours - 1) fois, de (degats_max - armure) à chaque fois (jamais négatif).
         Exemple : contre un Dragon -> 35."""
         monstre = creer_monstre(symbole)
-        # À COMPLÉTER
-        pass
+        tours = math.ceil(monstre.get_pv()/self._heros.get_force())-1
+        dégats_subit = max(0,monstre.get_degats_max() - self._heros.get_armure())*tours
+        return dégats_subit
 
     def pv_au_pire(self, chemin: list[tuple[int, int]]) -> int:
         """PV restants à la sortie si on suit ce chemin « au pire » :
         un monstre enlève ses pertes au pire, une potion rend 15 PV (sans dépasser le maximum).
         Retourne 0 si le guerrier meurt en route."""
-        # À COMPLÉTER
-        pass
+        degats = 0
+        for LC in chemin:
+            if self._labyrinthe.get_case(LC[0],LC[1]) in BESTIAIRE :
+                degats += self.pertes_au_pire(self._labyrinthe.get_case(LC[0],LC[1]))
+        pv_restant = self._heros.get_pv() - degats
+        return pv_restant

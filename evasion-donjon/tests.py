@@ -79,9 +79,11 @@ from labyrinthe import Labyrinthe
 from agent import Agent
 agent = Agent(Guerrier("Agent", 40, 6), Labyrinthe("niveaux/niveau2.txt"))
 if agent.pertes_au_pire("D") != 35:
+    print(agent.pertes_au_pire("D"))
     print("KO1")
 sortie = agent.chercher_sortie(agent.construire_arbre())
 if sortie is None or sortie.profondeur() != 20:   # la sortie est à 20 pas de la racine
+    print("pronfondeur",sortie.profondeur())
     print("KO2")
 if len(agent.plus_court_chemin()) - 1 != 20:      # 20 pas
     print("KO3")

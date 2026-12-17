@@ -5,6 +5,7 @@ from archer import Archer
 from magicien import Magicien
 from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
 from jeu import entrer_case
+from agent import Agent
 # from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
 
 
@@ -89,7 +90,7 @@ def main() -> None:
         agent.suivre(agent.plus_court_chemin())
     else:
         agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
-        agir_en_securite(agent)
+        #what is that ? agir_en_securite(agent)
 
 
 if __name__ == "__main__":

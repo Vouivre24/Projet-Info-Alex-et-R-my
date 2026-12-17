@@ -17,12 +17,10 @@ class Monstre(Personnage):
     def get_degats_max(self) -> int:
         # Ici on utilise le principe d'encapsulation, afin d'atteindre une donnée qui est normalement protégée
         return self._degats_max
-        pass
+
 
     def attaquer(self) -> int:
         return random.randint(self._degats_min, self._degats_max) # prendre un nb entier random entre degats_min et degats_max
-        pass
-
 
 # Le bestiaire : symbole sur la carte -> (nom, PV, dégâts min, dégâts max)
 BESTIAIRE: dict[str, tuple[str, int, int, int]] = {

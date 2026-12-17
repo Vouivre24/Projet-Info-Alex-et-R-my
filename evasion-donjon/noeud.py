@@ -27,7 +27,7 @@ class Noeud:
         plongé = 0
         """Nombre de pas depuis la racine : 0 pour la racine, sinon 1 + la profondeur du parent (récursif !)."""
         if self.get_parent() == None:
-            return 1
+            return 0
         else :
             plongé = self.get_parent().profondeur() + 1
         return plongé
