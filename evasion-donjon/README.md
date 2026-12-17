@@ -22,7 +22,7 @@ Aucune ligne KO ne doit s'afficher.
 Au lancement, un menu propose :
 
 Jouer (mode normal : on ne voit que les directions où il n'y a pas de mur)
-Jouer en mode lumière (toute la carte est affichée, le héros est le @ vert)
+Jouer en mode lumière (toute la carte est affichée, le héros est le @ bleu clair)
 Agent : plus court chemin <!-- jalon 2 -->
 Agent : chemin sûr <!-- jalon 2 -->
 
