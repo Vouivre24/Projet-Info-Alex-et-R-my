@@ -68,9 +68,37 @@ collé au début de chaque conversation ChatGPT)
 ## Bilan du jalon 1 (fin du TD13-14)
 
 - Ce que l'IA nous a fait gagner :
+  - Une structure de départ pour `archer.py`, `monstre.py` et `combat()` (étapes, méthodes à ne pas redéfinir,
+    liens avec le cours : encapsulation, `super().__init__`, polymorphisme), que nous avons ensuite
+    appliquée nous-mêmes, par exemple à `magicien.py` et à `main.py`.
+  - Des explications ligne par ligne quand nous ne comprenions pas (dextérité et `random.random()`,
+    `isinstance`, `min()` pour l'armure, dépaquetage de `DIRECTIONS[touche]`, fonction `choisir`).
+
 - Ce qu'elle a mal fait / ce qu'on a dû corriger :
+  - Dans la structure de `combat()`, l'IA proposait de calculer les PV perdus par « PV avant moins PV après ».
+    C'est faux quand le héros meurt, car les PV sont plafonnés à 0 : le nombre de dégâts bloqués affiché
+    serait trop grand. Corrigé avec `bloques = min(degats, heros.get_armure())`.
+  - L'IA a fait des hypothèses sur `personnage.py` (noms des getters, signature de `__init__`) sans l'avoir
+    lu : nous avons dû vérifier chaque nom dans notre code.
+  - Nos propres erreurs, trouvées en relisant : test du magicien avec 12 de mana (deux boules de feu possibles,
+    donc `KO2` à tort) et `is not` à la place d'un `not` dans le test du gobelin.
+  - Certaines propositions ont été refusées : thèmes de structure qui ne suivaient pas le sujet, et code de test
+    non homogène avec celui du binôme.
 
 ## Bilan du jalon 2 (fin du TD15-16)
 
 - Ce que l'IA nous a fait gagner :
+  - Une relecture de notre `agent.py` qui ne fonctionnait pas pour le chemin sûr : elle a repéré les causes une
+    par une au lieu de nous laisser chercher.
+  - Une explication de pourquoi l'agent suivait le chemin mortel du niveau 2 : `pv_au_pire` retournait un nombre
+    négatif au lieu de 0, donc le test `pv_au_pire(chemin) == 0` ne se déclenchait jamais.
+  - Une proposition pour `main.py` (fonction qui cherche un autre chemin en ajoutant les cases du chemin refusé à
+    `a_eviter`).
+
 - Ce qu'elle a mal fait / ce qu'on a dû corriger :
+  - Le code n'a pas été exécuté par l'IA : il a fallu le tester nous-mêmes sur le niveau 2 (choix 3 puis 4).
+  - Elle a supposé des noms (`get_pv_max()`, `voisins`) qui doivent correspondre à notre code.
+  - Bugs de notre `agent.py` corrigés : paramètre `a_eviter` manquant, plantage de `chercher_sortie` et de
+    `plus_court_chemin` quand la sortie n'est pas dans l'arbre, potions ignorées dans `pv_au_pire`, et `suivre()`
+    qui continuait et affichait « Victoire » alors que le héros était mort.
+  - À confirmer après nos tests : le choix 3 meurt bien sur le niveau 2 et le choix 4 s'échappe.
