@@ -65,6 +65,27 @@ collé au début de chaque conversation ChatGPT)
 - **Appris** : J'ai approfondi ma compréhension de la structure générale attendue pour la fonction, et en ayant cette structure en tête, j'ai réussi à décomposer de manière similaire les différentes situations / différents cas me permettant d'obtenir main.py, qui est très itérative (suite logique de questions "if").
 ---
 
+## Entrée 4 - 2026-12-17 - Correction de agent.py pour le chemin sûr (auteur B)
+
+* Objectif :  `agent.py` ne fonctionnait pas pour l'étape 6 (chemin sûr, choix 4 du menu). Je voulais comprendre pourquoi et obtenir une correction.
+* Prompt : `aide-moi à corriger ce code par rapport à cette fiche consigne, je ne sais pas d'où vient l'erreur.`
+* Résultat : L'IA a listé les bugs de mon code, puis a fourni un `agent.py` corrigé en entier. Bugs signalés :
+  1. `pv_au_pire` ignorait les potions et retournait un nombre négatif quand le guerrier meurt, au lieu de 0 : le
+     test `pv_au_pire(chemin) == 0` du menu 4 ne se déclenchait donc jamais et l'agent suivait le chemin mortel.
+  2. `plus_court_chemin` et `construire_arbre` n'avaient pas le paramètre `a_eviter`.
+  3. `plus_court_chemin` lisait `get_parent()` avant de vérifier que la sortie existait (`AttributeError`), et
+     retournait `None` au lieu de `[]` quand il n'y avait pas de chemin.
+  4. `chercher_sortie` faisait un `pop(0)` sur une file vide (`IndexError`) si la sortie était inaccessible.
+  5. `suivre` testait la mort du héros seulement quand `entrer_case` retournait `True` : après un combat perdu,
+     il continuait et affichait « Victoire ».
+  6. Le nom de la méthode `voisin` ne correspondait pas à `voisins` du sujet.
+  `pertes_au_pire` était correcte (Dragon : 5 ripostes × 7 = 35).
+* Gardé / rejeté : Ce que j'ai repris tel quel, ce que j'ai réécrit moi-même, et pourquoi ; l'IA a supposé l'existence de `get_pv_max()` dans `Personnage`.
+* Vérifié : Choix 3 sur le niveau 2, l'agent doit mourir ; choix 4, l'agent doit afficher « Trop dangereux ! » puis s'échapper ; `plus_court_chemin` sur un niveau sans sortie doit retourner `[]`. L'IA n'a exécuté aucun code : la vérification est à faire de mon côté.
+* Appris : Pourquoi `pv_au_pire` doit parcourir le chemin dans l'ordre (une potion avant un dragon peut sauver le guerrier, pas après), pourquoi on retire le départ et la sortie de `a_eviter` (`chemin[1:-1]`), la seule condition à ajouter dans `construire_arbre`.
+
+---
+
 ## Bilan du jalon 1 (fin du TD13-14)
 
 - Ce que l'IA nous a fait gagner :
