@@ -80,7 +80,7 @@ collé au début de chaque conversation ChatGPT)
      il continuait et affichait « Victoire ».
   6. Le nom de la méthode `voisin` ne correspondait pas à `voisins` du sujet.
   `pertes_au_pire` était correcte (Dragon : 5 ripostes × 7 = 35).
-* Gardé / rejeté : Ce que j'ai repris tel quel, ce que j'ai réécrit moi-même, et pourquoi ; l'IA a supposé l'existence de `get_pv_max()` dans `Personnage`.
+* Gardé / rejeté : Ce qui était codé par Rémy, ce que j'ai réécrit moi-même, et pourquoi ; l'IA a supposé l'existence de `get_pv_max()` dans `Personnage`.
 * Vérifié : Choix 3 sur le niveau 2, l'agent doit mourir ; choix 4, l'agent doit afficher « Trop dangereux ! » puis s'échapper ; `plus_court_chemin` sur un niveau sans sortie doit retourner `[]`. L'IA n'a exécuté aucun code : la vérification est à faire de mon côté.
 * Appris : Pourquoi `pv_au_pire` doit parcourir le chemin dans l'ordre (une potion avant un dragon peut sauver le guerrier, pas après), pourquoi on retire le départ et la sortie de `a_eviter` (`chemin[1:-1]`), la seule condition à ajouter dans `construire_arbre`.
 
