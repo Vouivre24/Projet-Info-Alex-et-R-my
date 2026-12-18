@@ -81,7 +81,7 @@ class Agent:
     def pertes_au_pire(self, symbole: str) -> int:
         """PV perdus contre ce monstre s'il frappe toujours au maximum."""
         monstre = creer_monstre(symbole)
-        ripostes = math.ceil(monstre.get_pv() / self._heros.get_force()) - 1
+        ripostes = math.ceil(monstre.get_pv() / self._heros.get_force()) - 1 # combien de fois le monstre peut riposter avant de mourir
         par_riposte = max(0, monstre.get_degats_max() - self._heros.get_armure())
         return ripostes * par_riposte
 
