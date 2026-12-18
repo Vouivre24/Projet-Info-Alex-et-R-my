@@ -14,16 +14,16 @@ class Agent:
         self._heros: Guerrier = heros
         self._labyrinthe: Labyrinthe = labyrinthe
 
-    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud:
+    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud: # la méthode retourne la racine de l'arbre
         """Arbre des chemins en largeur. Les cases de a_eviter sont traitées comme des murs."""
-        if a_eviter is None:
+        if a_eviter is None: # créée une seule fois pour éviter les répétitions
             a_eviter = []
-        racine = Noeud(self._labyrinthe.get_depart(), None)
+        racine = Noeud(self._labyrinthe.get_depart(), None) # la racine n'a pas de paeent -> None, self._labyrinthe -> donne la position H du fichier (l,c) 
         deja_vu: list[tuple[int, int]] = [racine.get_position()]
-        file: list[Noeud] = [racine]
+        file: list[Noeud] = [racine] # C'est la file d'attente du parcours en largeur : la liste des nœuds qu'il reste à traiter. file ne contient qu'1 seul élément : racine
         while file != []:
             node = file.pop(0)
-            for voisin in self._labyrinthe.voisins(node.get_position()):
+            for voisin in self._labyrinthe.voisins(node.get_position()): # donne la case du nœud que l'on vient de défiler, un tuple (ligne, colonne) + retourne la liste des cases voisines (nord, sud, ouest, est) qui ne sont pas des murs
                 if voisin not in deja_vu and voisin not in a_eviter:   # la seule condition ajoutée
                     enfant = Noeud(voisin, node)
                     node.ajouter_enfant(enfant)
@@ -61,7 +61,7 @@ class Agent:
             print("Aucun chemin à suivre.")
             return
         for destination in chemin:
-            est_entre = entrer_case(self._heros, self._labyrinthe, destination)
+            est_entre = entrer_case(self._heros, self._labyrinthe, destination) #L'agent essaie d'entrer dans la case destination, avec exactement la même fonction que le joueur dans jouer(). Le sujet demande « avec bien sûr les mêmes règles que le joueur ». Le résultat est rangé dans est_entre, un booléen.
             if self._heros.get_pv() <= 0:       # on teste la mort même si entrer_case a retourné False
                 print("GAME OVER")
                 return
