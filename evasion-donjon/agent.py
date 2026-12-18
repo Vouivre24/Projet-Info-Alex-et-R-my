@@ -99,17 +99,16 @@ class Agent:
                 pv = min(pv_max, pv + 15)
         return pv
 
-    def plus_sûr_chemin(self, a_eviter: list[tuple[int, int]] | None = None) -> list[tuple[int, int]]:
-        """Chemin du départ à la sortie ([] si pas de chemin)."""
-        racine = self.construire_arbre(a_eviter)
-        node = self.chercher_sortie(racine)
-        if node is None:
-            return []
-        chemin: list[tuple[int, int]] = []
-        while node is not None:                 # on remonte jusqu'à la racine (parent None)
-            chemin.insert(0, node.get_position())
-            node = node.get_parent()
-        while self.pv_au_pire(chemin) <= 0 :
-            print("chemin",chemin)
-            chemin = self.plus_sûr_chemin(chemin[-3])
-        return chemin
+    def plus_sûr_chemin(self) -> list[tuple[int, int]]:
+        """Cherche un chemin dont les PV au pire restent > 0. Tant que le plus court chemin est trop
+        dangereux, on l'ajoute à a_eviter et on recalcule. Retourne [] s'il n'y a pas de chemin sûr."""
+        a_eviter: list[tuple[int, int]] = []
+        while True:
+            chemin = self.plus_court_chemin(a_eviter)
+            if chemin == []:
+                print("Aucun chemin sûr : l'agent reste à l'abri.")
+                return []
+            if self.pv_au_pire(chemin) > 0:
+                return chemin
+            print("Trop dangereux !", chemin)
+            a_eviter += chemin[1:-1]
