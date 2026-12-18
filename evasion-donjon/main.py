@@ -6,7 +6,7 @@ from magicien import Magicien
 from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
 from jeu import entrer_case
 from agent import Agent
-# from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
+from agent import Agent          # jalon 2 : enlever le # au début de cette ligne
 
 
 def choisir(question: str, reponses: list[str]) -> str:
