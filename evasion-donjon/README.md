@@ -9,11 +9,11 @@ Evasion d'un donjon
 
 Depuis le dossier racine du projet (les cartes sont lues avec le chemin niveaux/...) :
 
-python main.py
+`python main.py`
 
 Pour lancer les tests :
 
-python tests.py
+`python tests.py`
 
 Aucune ligne KO ne doit s'afficher.
 
