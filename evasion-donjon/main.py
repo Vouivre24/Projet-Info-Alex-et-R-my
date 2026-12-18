@@ -89,7 +89,7 @@ def main() -> None:
         agent.suivre(agent.plus_court_chemin())
     else:
         agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
-        #what is that ? agir_en_securite(agent)
+        agent.suivre(agent.plus_sûr_chemin())
 
 
 if __name__ == "__main__":

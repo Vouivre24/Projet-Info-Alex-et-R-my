@@ -14,16 +14,17 @@ class Agent:
         self._heros: Guerrier = heros
         self._labyrinthe: Labyrinthe = labyrinthe
 
-    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud: # la méthode retourne la racine de l'arbre
+    def construire_arbre(self, a_eviter: list[tuple[int, int]] | None = None) -> Noeud:
         """Arbre des chemins en largeur. Les cases de a_eviter sont traitées comme des murs."""
-        if a_eviter is None: # créée une seule fois pour éviter les répétitions
+        if a_eviter is None:
             a_eviter = []
-        racine = Noeud(self._labyrinthe.get_depart(), None) # la racine n'a pas de paeent -> None, self._labyrinthe -> donne la position H du fichier (l,c) 
+        print("éviter",a_eviter)
+        racine = Noeud(self._labyrinthe.get_depart(), None)
         deja_vu: list[tuple[int, int]] = [racine.get_position()]
-        file: list[Noeud] = [racine] # C'est la file d'attente du parcours en largeur : la liste des nœuds qu'il reste à traiter. file ne contient qu'1 seul élément : racine
+        file: list[Noeud] = [racine]
         while file != []:
             node = file.pop(0)
-            for voisin in self._labyrinthe.voisins(node.get_position()): # donne la case du nœud que l'on vient de défiler, un tuple (ligne, colonne) + retourne la liste des cases voisines (nord, sud, ouest, est) qui ne sont pas des murs
+            for voisin in self._labyrinthe.voisin(node.get_position()):
                 if voisin not in deja_vu and voisin not in a_eviter:   # la seule condition ajoutée
                     enfant = Noeud(voisin, node)
                     node.ajouter_enfant(enfant)
@@ -35,7 +36,7 @@ class Agent:
         """Parcours en largeur : retourne le premier nœud sur la SORTIE, None s'il n'y en a pas."""
         file: list[Noeud] = [racine]
         while file != []:
-            node = file.pop(0) # retire le premier élément et retourne la liste modifiée (sans 1er élément)
+            node = file.pop(0)
             ligne, colonne = node.get_position()
             if self._labyrinthe.get_case(ligne, colonne) == SORTIE:
                 return node
@@ -61,7 +62,7 @@ class Agent:
             print("Aucun chemin à suivre.")
             return
         for destination in chemin:
-            est_entre = entrer_case(self._heros, self._labyrinthe, destination) #L'agent essaie d'entrer dans la case destination, avec exactement la même fonction que le joueur dans jouer(). Le sujet demande « avec bien sûr les mêmes règles que le joueur ». Le résultat est rangé dans est_entre, un booléen.
+            est_entre = entrer_case(self._heros, self._labyrinthe, destination)
             if self._heros.get_pv() <= 0:       # on teste la mort même si entrer_case a retourné False
                 print("GAME OVER")
                 return
@@ -82,7 +83,7 @@ class Agent:
         monstre = creer_monstre(symbole)
         ripostes = math.ceil(monstre.get_pv() / self._heros.get_force()) - 1
         par_riposte = max(0, monstre.get_degats_max() - self._heros.get_armure())
-        return ripostes * par_riposte # combien de fois l monstre peut mourir * combien de PV le guerrier perd à chaque coup du monstre, au pire
+        return ripostes * par_riposte
 
     def pv_au_pire(self, chemin: list[tuple[int, int]]) -> int:
         """PV restants à la sortie au pire ; 0 si le guerrier meurt en route."""
@@ -97,3 +98,18 @@ class Agent:
             elif case == POTION:
                 pv = min(pv_max, pv + 15)
         return pv
+
+    def plus_sûr_chemin(self, a_eviter: list[tuple[int, int]] | None = None) -> list[tuple[int, int]]:
+        """Chemin du départ à la sortie ([] si pas de chemin)."""
+        racine = self.construire_arbre(a_eviter)
+        node = self.chercher_sortie(racine)
+        if node is None:
+            return []
+        chemin: list[tuple[int, int]] = []
+        while node is not None:                 # on remonte jusqu'à la racine (parent None)
+            chemin.insert(0, node.get_position())
+            node = node.get_parent()
+        while self.pv_au_pire(chemin) <= 0 :
+            print("chemin",chemin)
+            chemin = self.plus_sûr_chemin(chemin[-3])
+        return chemin
