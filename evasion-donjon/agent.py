@@ -35,7 +35,7 @@ class Agent:
         """Parcours en largeur : retourne le premier nœud sur la SORTIE, None s'il n'y en a pas."""
         file: list[Noeud] = [racine]
         while file != []:
-            node = file.pop(0)
+            node = file.pop(0) # retire le premier élément et retourne la liste modifiée (sans 1er élément)
             ligne, colonne = node.get_position()
             if self._labyrinthe.get_case(ligne, colonne) == SORTIE:
                 return node
