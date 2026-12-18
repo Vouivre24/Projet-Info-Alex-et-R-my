@@ -107,6 +107,8 @@ class Labyrinthe:
         if self._lumière == False :
             self.updateFog(position_heros)
             grille = self.grilleFog
+        else :
+            grille = self._grille
         a = 0
         Case = self.get_case(position_heros[0],position_heros[1])
         self._grille[position_heros[0]][position_heros[1]] = PERSONNAGE
