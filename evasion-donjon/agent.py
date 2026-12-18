@@ -82,7 +82,7 @@ class Agent:
         monstre = creer_monstre(symbole)
         ripostes = math.ceil(monstre.get_pv() / self._heros.get_force()) - 1
         par_riposte = max(0, monstre.get_degats_max() - self._heros.get_armure())
-        return ripostes * par_riposte
+        return ripostes * par_riposte # combien de fois l monstre peut mourir * combien de PV le guerrier perd à chaque coup du monstre, au pire
 
     def pv_au_pire(self, chemin: list[tuple[int, int]]) -> int:
         """PV restants à la sortie au pire ; 0 si le guerrier meurt en route."""
