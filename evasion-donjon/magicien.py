@@ -4,9 +4,9 @@ from personnage import Personnage
 class Magicien(Personnage):
     """Lance une boule de feu (12 dégâts, coûte 5 de mana). Sans assez de mana : coup de bâton (2 dégâts)."""
 
-    def __init__(self, nom: str, pv: int, mana: int) -> None:
+    def __init__(self, nom: str, pv: int, mana: int, inventaire: dict) -> None:
         # À COMPLÉTER : attributs _mana et _mana_max (le mana de départ est aussi le maximum)
-        super().__init__(nom,pv)
+        super().__init__(nom,pv,inventaire)
         self._mana_max : int = mana
         self.mana : int = mana
 

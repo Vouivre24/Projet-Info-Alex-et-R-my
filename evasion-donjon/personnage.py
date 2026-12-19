@@ -4,15 +4,41 @@ CE FICHIER EST FOURNI COMPLET : il vous sert de modèle pour écrire les autres 
 (attributs protégés avec _, types explicites, une docstring par classe).
 """
 from abc import ABC, abstractmethod
+from labyrinthe import OBJETS, BESTIAIRE
 
 
 class Personnage(ABC):
     """Un personnage a un nom et des points de vie (PV), jamais négatifs."""
 
-    def __init__(self, nom: str, pv: int) -> None:
+    def __init__(self, nom: str, pv: int, inventaire: dict = {}) -> None:
         self._nom: str = nom
         self._pv: int = pv
         self._pv_max: int = pv          # les PV de départ sont aussi le maximum
+        self.inventaire: dict = inventaire
+
+    def ajouter_item(self, objet: str , paramètre: list):
+        if objet not in self.inventaire:
+            self.inventaire[objet] = [paramètre[0],paramètre[1],paramètre[2]]
+        else:
+            self.inventaire[objet][0] += paramètre[0]
+
+    def extraire_item(self, objet: str, nombre:int):
+        self.inventaire[objet][0] -= nombre
+
+    def voir_inventaire(self) -> dict:
+        print("Dans l'inventaire il y a : ")
+        n = 1
+        if self.inventaire == {} :
+            print("rien")
+            return None
+        else :
+            for Objet in self.inventaire:
+                print(f"{n}. {self.inventaire[Objet][0]} {self.inventaire[Objet][2]}")
+                n += 1
+            return self.inventaire
+
+    #def utiliser(self, objet: str):
+        
 
     def get_nom(self) -> str:
         return self._nom

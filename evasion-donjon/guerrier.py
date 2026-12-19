@@ -3,8 +3,8 @@ from personnage import Personnage
 class Guerrier(Personnage):
     """Frappe fort (autant que sa force) et son armure absorbe une partie des coups."""
 
-    def __init__(self, nom: str, pv: int, force: int, armure: int = 2) -> None:
-        super().__init__(nom, pv)       # le parent s'occupe du nom et des PV
+    def __init__(self, nom: str, pv: int, force: int, inventaire: dict, armure: int = 2) -> None:
+        super().__init__(nom, pv, inventaire)       # le parent s'occupe du nom et des PV
         self._force: int = force
         self._armure: int = armure
         self.rage = 0

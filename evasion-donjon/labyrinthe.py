@@ -16,6 +16,9 @@ DRAGON = "D"
 SQUELETTE = "K"
 GOBELIN = "G"
 FOG = "F"
+COFFRE = "C"
+CLE = "L"
+OR = "O"
 
 # touche -> (nom de la direction, déplacement en ligne, déplacement en colonne)
 DIRECTIONS: dict[str, tuple[str, int, int]] = {
@@ -23,7 +26,20 @@ DIRECTIONS: dict[str, tuple[str, int, int]] = {
     "s": ("sud", 1, 0),
     "q": ("ouest", 0, -1),
     "d": ("est", 0, 1),
-}      
+}   
+
+# Objets du jeu -> nom lié au nombre, si utilistable hors évennement, nom
+OBJETS: dict[str, list[int,bool]] = {
+    "P":[1,True,"Potion"],#potion
+    "L":[1,False,"Clé"],#clé
+    "O":[10,False,"Or"],#or
+}
+
+BESTIAIRE: dict[str, tuple[str, int, int, int]] = {
+    "G": ("Gobelin", 10, 1, 4),
+    "K": ("Squelette", 15, 2, 6),
+    "D": ("Dragon", 35, 4, 9),
+}
 
 class Labyrinthe:
     """Une grille de caractères lue dans un fichier texte (voir le dossier niveaux/).
@@ -65,21 +81,19 @@ class Labyrinthe:
         self.voisin_position = []
         """Vue du héros, qui ne voit que immédiatement autour de sa case. Exemple d'affichage :
         Les passages possibles sont : nord, sud."""
-        string = "Les passages possibles sont :"
-        direction = []
-        if self.get_case(position[0]-1,position[1]) == VIDE:
-            string += " nord"
-            self.voisin_position.append("N")
-        if self.get_case(position[0],position[1]+1) == VIDE:
-            string += " est"
-            self.voisin_position.append("E")       
-        if self.get_case(position[0]+1,position[1]) == VIDE:
-            string += " sud"
-            self.voisin_position.append("S")
-        if self.get_case(position[0],position[1]-1) == VIDE:
-            string += " ouest"
-            self.voisin_position.append("O")
-        string += "."
+        string = "Les passages possibles sont :\n"
+        for NSOE in DIRECTIONS :
+            case = self.get_case(position[0] + DIRECTIONS[NSOE][1], position[1] + DIRECTIONS[NSOE][2])
+            if case != MUR :
+                string += DIRECTIONS[NSOE][0]+" :"
+                if case in BESTIAIRE :
+                    string += " " + BESTIAIRE[case]
+                elif case in OBJETS :
+                    string += " " + OBJETS[case]
+                else:
+                    string += " juste un couloir"
+                string += ".\n"
+        print(string)
 
     def voisin(self, position : tuple[int,int]) -> list[tuple[int, int]] :
         self.voisin_position = []
@@ -136,6 +150,8 @@ class Labyrinthe:
                     print(Fore.LIGHTBLUE_EX + PERSONNAGE + Style.RESET_ALL, end="")
                 elif i[0] == FOG :
                     print("\033[1;30;48;2;148;148;148m" + "3" + Style.RESET_ALL, end="")
+                elif i[0] == COFFRE :
+                    print("\033[1;93;48;2;153;82;0m" + COFFRE + Style.RESET_ALL, end="")
                 else:
                     print(Back.MAGENTA + Fore.BLACK + "?" + Style.RESET_ALL, end="")
             a += 1

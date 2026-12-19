@@ -6,9 +6,9 @@ from personnage import Personnage
 class Archer(Personnage):
     """Tire des flèches (10 dégâts si le tir réussit). Sans flèche : coup de dague (2 dégâts)."""
 
-    def __init__(self, nom: str, pv: int, dexterite: float, fleches: int) -> None:
+    def __init__(self, nom: str, pv: int, dexterite: float, fleches: int, inventaire: dict) -> None:
         # on transmet au constructeur de la classe parent les données dont elle a besoin pour créer et valider ses propres nom, pv
-        super().__init__(nom, pv)
+        super().__init__(nom, pv, inventaire)
         self._dexterite: float = dexterite
         self._fleches: int = fleches
         pass

@@ -1,10 +1,10 @@
 """Les règles du jeu, communes au joueur humain (jalon 1) et à l'agent (jalon 2)."""
 import time
-
+import random as rand
 from personnage import Personnage
 from guerrier import Guerrier
 from monstre import BESTIAIRE, creer_monstre
-from labyrinthe import Labyrinthe, MUR, POTION
+from labyrinthe import Labyrinthe, MUR, POTION, COFFRE, OBJETS
 
 
 def combat(heros: Personnage, monstre: Personnage) -> bool:
@@ -66,31 +66,42 @@ def combat(heros: Personnage, monstre: Personnage) -> bool:
         return False # le héros est mort, il ne rentre donc pas
     pass
 
-
-def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, int]) -> bool:
+def entrer_case_bis(heros, case) -> bool:
     """Le héros veut entrer dans la case `position`. Applique les règles et retourne True
     s'il est entré dans la case :
     - mur : afficher « Aïe, un mur ! », il n'entre pas ;
     - monstre (symbole dans BESTIAIRE => créer le montre) : combat ; s'il gagne, la case est vidée et il entre ;
     - potion : il la boit, la case est vidée, il entre ;
     - sinon (couloir, sortie) : il entre."""
-    l, c = position #ligne, colonne
-    case = labyrinthe.get_case(l, c)
-
     if case == MUR:
         print("Aïe, un mur !")
         return False
 
+    if case == COFFRE:
+        print("Oh un Coffre !")
+        numero = rand.randint(0,len(OBJETS)-1)
+        #print(list(OBJETS.keys()))
+        item: str = list(OBJETS.keys())[numero]
+        print(f"Vous avez trouvé {OBJETS[item][0]} {OBJETS[item][2]}")
+        heros.ajouter_item(item,OBJETS[item])
+        return True
+
     if case in BESTIAIRE:
         monstre = creer_monstre(case)
         if combat(heros, monstre):
-            labyrinthe.vider_case(l, c) # on enlève le monstre pour ne pas l'affronter 2 fois
             return True
         return False
 
     if case == POTION:
         heros.boire_potion()
-        labyrinthe.vider_case(l, c) # on enlève la potion poru pas la boire 2 fois
         return True
 
     return True
+
+def entrer_case(heros: Personnage, labyrinthe: Labyrinthe, position: tuple[int, int]) -> bool:
+    l, c = position #ligne, colonne
+    case = labyrinthe.get_case(l, c)
+    result = entrer_case_bis(heros, case)
+    if result == True :
+        labyrinthe.vider_case(l, c)
+    return result

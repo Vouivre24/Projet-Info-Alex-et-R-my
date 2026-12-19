@@ -3,8 +3,8 @@ from personnage import Personnage
 from guerrier import Guerrier
 from archer import Archer
 from magicien import Magicien
-from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE
-from jeu import entrer_case
+from labyrinthe import Labyrinthe, DIRECTIONS, SORTIE, OBJETS
+from jeu import entrer_case, entrer_case_bis
 from agent import Agent
 
 
@@ -23,11 +23,10 @@ def choisir_heros() -> Personnage:
     nom = input("Son nom : ").strip() #interaction utilisateur : nom du héros
     # déclinaison des choix / processus logique : si 1 on associe à ..., ou si 2 on associe à ..., sinon ...
     if choix == "1":
-        return Guerrier(nom, 40, 6)
+        return Guerrier(nom, 40, 6, {})
     if choix == "2":
-        return Archer(nom, 40, 0.85, 15)
-    return Magicien(nom, 30, 40)
-    pass
+        return Archer(nom, 40, 0.85, 15, {})
+    return Magicien(nom, 30, 40,{})
 
 
 def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: str) -> None:
@@ -51,22 +50,44 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: str) -> None:
         print(heros)
 
         # 2. La touche pour le déplacement
-        touche = choisir("Déplacement (z/q/s/d), x pour quitter : ", list(DIRECTIONS) + ["x"])
+        touche = choisir("Déplacement (z/q/s/d), x pour quitter, i pour voir l'inventaire et u pour utiliser un objet: ", list(DIRECTIONS) + ["x"] + ["i"] + ["u"])
         if touche == "x":
             print("Vous quittez le donjon.")
             return
 
-        # 3. La destination
-        nom, d_ligne, d_colonne = DIRECTIONS[touche]
-        print(DIRECTIONS[touche],position[0])
-        destination = (position[0] + d_ligne, position[1] + d_colonne)
+        if touche == "i":
+            print("Votre inventaire :")
+            heros.voir_inventaire()
 
-        # 4. Les règles
-        if entrer_case(heros, labyrinthe, destination):
-            position = destination # déinfir la position du personnage
-            if labyrinthe.get_case(position[0], position[1]) == SORTIE: # get_case retourne le caractère de la case : "#", ".", "P", "S", etc.
-                print("VICTOIRE !")
-                return
+        if touche == "u":
+            inventaire: list[str] = list(heros.inventaire)
+            max_inv = len(heros.inventaire)
+            heros.voir_inventaire()
+            print(f"{max_inv+1}. Sortir")
+            touche2: int = int(choisir("",[f"{x+1}" for x in range(max_inv+1)]))-1
+            print(touche2)
+            if touche2 == max_inv :
+                print("Pas d'utilisation")
+            elif OBJETS[inventaire[touche2-1]][1] == True:
+                print("Vous utilisez", OBJETS[inventaire[touche2]][2])
+                entrer_case_bis(heros, inventaire[touche2])
+                heros.extraire_item("P",1)
+            elif OBJETS[inventaire[touche2]][1] == False:
+                print("Objet inutilisable.")
+
+
+        # 3. La destination
+        if touche in list(DIRECTIONS.keys()):
+            nom, d_ligne, d_colonne = DIRECTIONS[touche]
+            print(DIRECTIONS[touche],position[0])
+            destination = (position[0] + d_ligne, position[1] + d_colonne)
+
+            # 4. Les règles
+            if entrer_case(heros, labyrinthe, destination):
+                position = destination # déinfir la position du personnage
+                if labyrinthe.get_case(position[0], position[1]) == SORTIE: # get_case retourne le caractère de la case : "#", ".", "P", "S", etc.
+                    print("VICTOIRE !")
+                    return
 
     print("GAME OVER")
 
@@ -93,10 +114,10 @@ def main() -> None:
     if mode in ("1", "2", "5"):
         jouer(choisir_heros(), labyrinthe, mode)
     elif mode == "3": 
-        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        agent = Agent(Guerrier("Agent", 40, 6, {}), labyrinthe)
         agent.suivre(agent.plus_court_chemin())
     else:
-        agent = Agent(Guerrier("Agent", 40, 6), labyrinthe)
+        agent = Agent(Guerrier("Agent", 40, 6, {}), labyrinthe)
         agent.suivre(agent.plus_sûr_chemin())
 
 

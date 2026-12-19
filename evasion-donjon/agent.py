@@ -62,6 +62,11 @@ class Agent:
             print("Aucun chemin à suivre.")
             return
         for destination in chemin:
+            print(self._heros)
+            if self._labyrinthe.get_case(destination[0], destination[1]) == SORTIE:
+                self._labyrinthe.afficher(destination)
+                print("VICTOIRE !")
+                return
             est_entre = entrer_case(self._heros, self._labyrinthe, destination)
             if self._heros.get_pv() <= 0:       # on teste la mort même si entrer_case a retourné False
                 print("GAME OVER")
@@ -70,10 +75,7 @@ class Agent:
                 print("L'agent est bloqué.")
                 return
             self._labyrinthe.afficher(destination)
-            print(self._heros)
-            if self._labyrinthe.get_case(destination[0], destination[1]) == SORTIE:
-                print("VICTOIRE !")
-                return
+
             time.sleep(pause)
 
     # ---------------- Étape 6 : le chemin sûr ----------------
