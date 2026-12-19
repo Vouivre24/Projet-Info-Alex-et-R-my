@@ -110,7 +110,6 @@ class Labyrinthe:
     def updateFog(self,position: tuple[int,int]):
         for Orientation in DIRECTIONS:
             self.grilleFog[position[0] + DIRECTIONS[Orientation][1]][position[1] + DIRECTIONS[Orientation][2]] = self.get_case(position[0] + DIRECTIONS[Orientation][1],position[1] + DIRECTIONS[Orientation][2])
-
     
     def afficher(self, position_heros: tuple[int, int]) -> None:
         """Vue du héros, en mode lumière : affichage de toute la carte, en couleur (héros @ en vert, monstres en rouge...)."""

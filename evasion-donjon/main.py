@@ -15,7 +15,6 @@ def choisir(question: str, reponses: list[str]) -> str:
         choix = input(question).strip().lower()
     return choix
 
-
 def choisir_heros() -> Personnage:
     """Demande la classe et le nom du héros, et le crée.
     Héros conseillés : Guerrier(nom, 40, 6), Archer(nom, 40, 0.85, 15), Magicien(nom, 30, 40)."""
@@ -43,7 +42,7 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: str) -> None:
         # 1. La vue
         if lumiere == "2":
             labyrinthe.afficher(position)
-        if lumiere == "5":
+        elif lumiere == "5":
             labyrinthe.afficher(position)
         else:
             labyrinthe.decrire(position)
@@ -81,13 +80,12 @@ def jouer(heros: Personnage, labyrinthe: Labyrinthe, lumiere: str) -> None:
             nom, d_ligne, d_colonne = DIRECTIONS[touche]
             print(DIRECTIONS[touche],position[0])
             destination = (position[0] + d_ligne, position[1] + d_colonne)
-
+            if labyrinthe.get_case(destination[0], destination[1]) == SORTIE: # get_case retourne le caractère de la case : "#", ".", "P", "S", etc.
+                print("VICTOIRE !")
+                return
             # 4. Les règles
             if entrer_case(heros, labyrinthe, destination):
                 position = destination # déinfir la position du personnage
-                if labyrinthe.get_case(position[0], position[1]) == SORTIE: # get_case retourne le caractère de la case : "#", ".", "P", "S", etc.
-                    print("VICTOIRE !")
-                    return
 
     print("GAME OVER")
 
